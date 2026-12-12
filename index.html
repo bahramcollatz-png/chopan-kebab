@@ -1,496 +1,257 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Çoban Kebabı | Afgan Mutfağı</title>
-
+    <title>Çaynki - Geleneksel Afgan Yemeği</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FAF7F0',
-                        red: '#B52D35',
-                        green: '#176B45',
-                        dark: '#201F1D',
-                        gold: '#D69B45'
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        html { scroll-behavior: smooth; }
-
         body {
-            background: #FAF7F0;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
+            background: #f5ecdc;
+            color: #422d20;
         }
-
-        .hero {
-            background:
-                linear-gradient(90deg, rgba(20,18,16,.88), rgba(20,18,16,.35)),
-                url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2000&q=90');
-            background-position: center;
-            background-size: cover;
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        #recipe-grid > div {
+            background: #fffaf0;
+            border: 1px solid #e7d4b5;
+            border-radius: 1.25rem;
+            box-shadow: 0 8px 24px rgb(87 57 34 / 12%);
         }
-
-        .afghan-pattern {
-            background-image: radial-gradient(#B52D3510 1px, transparent 1px);
-            background-size: 20px 20px;
+        #recipe-grid > div > img { height: 18rem; }
+        #recipe-grid > div > div { padding: 2rem; }
+        #recipe-grid > div span {
+            color: #9a4f20;
+            font-size: 1.25rem;
         }
-
-        .ingredient {
-            transition: all .3s ease;
+        #recipe-grid > div p {
+            color: #513b2b;
+            font-size: 1.25rem;
+            line-height: 1.7;
         }
-
-        .ingredient:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 35px #00000012;
-        }
-
-        .reveal {
-            animation: reveal .8s ease both;
-        }
-
-        @keyframes reveal {
-            from { opacity: 0; transform: translateY(25px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .flag {
-            background: linear-gradient(to right,
-                #171717 0%, #171717 33.33%,
-                #B52D35 33.33%, #B52D35 66.66%,
-                #176B45 66.66%, #176B45 100%);
+        @media (max-width: 640px) {
+            #recipe-grid > div > img { height: 15rem; }
+            #recipe-grid > div > div { padding: 1.5rem; }
         }
     </style>
 </head>
+<body class="bg-stone-50 text-stone-800">
 
-<body class="text-dark">
-
-<!-- NAVIGATION -->
- 
+    <!-- Navbar -->
 
 
-<!-- HERO -->
-<section class="hero min-h-screen flex items-center text-white">
+    <!-- Hero Section -->
+    <header class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-16 text-center">
+        <img src="hero.jpeg" alt="Afganistan'da geleneksel çaynki hazırlanan bir restoran" class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
+        <div class="absolute inset-0 -z-10 bg-stone-950/60"></div>
+        <div class="max-w-3xl">
+            <h2 class="mb-6 text-4xl font-bold text-white md:text-6xl">Geleneksel Afgan Yemeği: Çaynki</h2>
+            <p class="mx-auto max-w-2xl text-xl leading-relaxed text-white md:text-2xl">
+                Kabil'in sıcacık mutfağından sofranıza uzanan bir lezzet yolculuğuna hoş geldiniz. Gelin, Çaynki'nin hikâyesini ve yapılışını birlikte keşfedelim!
+            </p>
+        </div>
+    </header>
 
-    <div class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-32 pb-24">
-
-        <div class="max-w-4xl mx-auto reveal">
-
-            <div class="flex items-center gap-3 mb-8 justify-center">
-                <div class="flag w-20 h-16 rounded shadow"></div>
-                
+    <!-- Tarihçe (History) Section -->
+    <section class="max-w-6xl mx-auto px-4 py-10">
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-stone-100">
+            <div class="md:w-1/2">
+                <!-- Buraya toplu pişirilen resmi koyabilirsiniz (son iki fotoğraf) -->
+                <img src="history.jpeg" alt="Çaynki Tarihi" class="w-full h-full object-cover min-h-[300px]">
             </div>
-
-            <h1 class="font-serif text-[clamp(5rem,13vw,11rem)] text-center font-bold leading-none mb-8">
-                ÇOBAN
-                <span class="text-red block">KEBABI</span>
-            </h1>
-
-            
-        </div>
-
-    </div>
-</section>
-
-
-<!-- QUICK INFORMATION -->
-<section class="max-w-7xl mx-auto px-6 lg:px-12 -mt-12 relative z-10">
-
-     
-</section>
-
-
-<!-- ABOUT -->
-<section id="hakkinda" class="py-28 px-6 lg:px-12">
-
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-
-        <div>
-            <img
-                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=90"
-                alt="Et yemeği"
-                class="rounded-3xl w-full h-[450px] md:h-[600px] object-cover shadow-xl"
-            >
-        </div>
-
-        <div>
-
-            <span class="text-red text-lg font-extrabold uppercase tracking-widest">
-                01 — Yemeği Tanıyalım
-            </span>
-
-            <h2 class="font-serif text-5xl md:text-6xl font-bold mt-6 mb-9 leading-tight">
-                Çoban Kebabı
-                <span class="text-red">Nedir?</span>
-            </h2>
-
-            <p class="text-xl md:text-2xl text-gray-700 leading-relaxed mb-7">
-                Çoban Kebabı, Afgan mutfağında yer alan geleneksel
-                yemeklerden biridir.
-            </p>
-
-            <p class="text-xl md:text-2xl text-gray-700 leading-relaxed mb-7">
-                Bu yemek et, domates, biber, soğan ve çeşitli
-                baharatlarla hazırlanır.
-            </p>
-
-            <p class="text-xl md:text-2xl text-gray-700 leading-relaxed">
-                Lezzetli ve doyurucu bir yemektir.
-                Genellikle aile ve misafirlerle birlikte yenir.
-            </p>
-
-            <div class="mt-10 border-l-8 border-red pl-6 py-3">
-                <p class="text-2xl font-bold font-serif">
-                    "Afgan mutfağının lezzetini keşfedin."
+            <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                <h3 class="text-3xl font-bold text-amber-900 mb-4">Kabil'den Gelen Sıcacık Bir Gelenek</h3>
+                <p class="text-lg text-stone-700 leading-relaxed mb-4">
+                    Çaynki'nin hikâyesi, Afganistan'ın başkenti <strong>Kabil</strong>'in eski mutfaklarına uzanır. Soğuk günlerde bu doyurucu yemek, aileleri ve dostları sofranın etrafında buluşturur.
+                </p>
+                <p class="text-lg text-stone-700 leading-relaxed mb-4">
+                    Adını piştiği küçük, kapaklı çaydanlıktan alır. Malzemeler bu kapta ağır ağır pişerken kokuları ve lezzetleri birbirine karışır.
+                </p>
+                <p class="text-lg text-stone-700 leading-relaxed">
+                    Kabil'in kışları soğuk geçer; sofraya gelen sıcacık Çaynki ise içleri ısıtır. Yanında taze ekmekle paylaşması da bu geleneğin en güzel parçasıdır.
                 </p>
             </div>
+        </div>
+    </section>
 
+    <!-- Yapılışı (Recipe) Section -->
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h3 class="text-4xl font-bold text-amber-950 mb-4">Çaynki Mutfağına Buyurun!</h3>
+            <p class="text-xl text-stone-700">Her malzemeyi sırayla ekleyin; küçük çaydanlıkta lezzetlerin nasıl buluştuğunu izleyin.</p>
         </div>
 
-    </div>
-</section>
+        <div id="recipe-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
+            
+            <!-- Adım 1: Tuz -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step1.jpg" alt="Tuz ekleme" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 1</span>
+                    <p class="text-stone-700">Önce küçük çaydanlıklarımızı hazırlayıp her birine çeyrek kaşık tuz bırakıyoruz.</p>
+                </div>
+            </div>
 
+            <!-- Adım 2: Soğan -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step2.jpg" alt="Soğan ekleme" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 2</span>
+                    <p class="text-stone-700">Şimdi sıra soğanda: rendelenmiş soğandan birer kaşık ekliyoruz.</p>
+                </div>
+            </div>
 
-<!-- INGREDIENTS -->
-<section id="malzemeler" class="py-28 bg-[#F0EAE0] afghan-pattern px-6 lg:px-12">
+            <!-- Adım 3: Domates -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step8.jpg" alt="Rendelenmiş domates" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 3</span>
+                    <p class="text-stone-700">Rendelenmiş domates yemeğe rengini ve hafif ekşiliğini katıyor. Her çaydanlığa bir kaşık ekleyelim.</p>
+                </div>
+            </div>
 
-    <div class="max-w-7xl mx-auto">
+            <!-- Adım 4: Et ve Yağ -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step3.jpg" alt="Et ekleme" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 4</span>
+                    <p class="text-stone-700">Dört parça koyun eti ve bir parça kuyruk yağıyla yemeğin lezzetli temelini kuruyoruz.</p>
+                </div>
+            </div>
 
-        <div class="mb-16">
+            <!-- Adım 5: Taze Domates -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step9.jpg" alt="Taze domates" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 5</span>
+                    <p class="text-stone-700">Tazelik için çaydanlığa iki parça domates ekliyoruz.</p>
+                </div>
+            </div>
 
-            <span class="text-red text-lg font-extrabold tracking-widest">
-                02 — MUTFAĞIMIZ
-            </span>
+            <!-- Adım 6: Su -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step10.jpg" alt="Su ekleme" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 6</span>
+                    <p class="text-stone-700">Malzemeler buluşsun diye azıcık su ilave ediyoruz.</p>
+                </div>
+            </div>
 
-            <h2 class="font-serif text-5xl md:text-7xl font-bold mt-5 mb-7">
-                Gerekli Malzemeler
-            </h2>
+            <!-- Adım 7: Salça -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step4.jpg" alt="Salça" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 7</span>
+                    <p class="text-stone-700">Bir kaşık salçayla yemeğe o iştah açan rengini ve yoğun tadını veriyoruz.</p>
+                </div>
+            </div>
 
-            <p class="text-xl md:text-2xl text-gray-600 max-w-3xl leading-relaxed">
-                Çoban Kebabı hazırlamak için kullandığımız
-                temel malzemeler şunlardır:
-            </p>
+            <!-- Adım 8: Pişirme -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step6.jpg" alt="Pişirme" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 8</span>
+                    <p class="text-stone-700">Kapağı kapatıp 15–20 dakika kaynatıyoruz. Arada kaşıkla güzelce karıştırmayı unutmayın.</p>
+                </div>
+            </div>
+
+            <!-- Adım 9: Tekrar Su -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step10.jpg" alt="Tekrar su" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 9</span>
+                    <p class="text-stone-700">Biraz daha su ekleyerek çaydanlıktaki kıvamı tamamlıyoruz.</p>
+                </div>
+            </div>
+
+            <!-- Adım 10: Nohut -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step7.jpg" alt="Nohut" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 10</span>
+                    <p class="text-stone-700">Bir kaşık nohut ekliyoruz; yemeğe hem doyuruculuk hem de güzel bir doku katıyor.</p>
+                </div>
+            </div>
+
+            <!-- Adım 11: Patates -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step5.jpg" alt="Patates" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 11</span>
+                    <p class="text-stone-700">Son malzemelerden birkaç parça patatesi çaydanlığa bırakıyoruz.</p>
+                </div>
+            </div>
+
+            <!-- Adım 12 & 13: Karıştırma ve Son Pişirme -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <img src="step11.jpg" alt="Son karıştırma" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <span class="text-amber-600 font-bold mb-2 block">Adım 12 & 13</span>
+                    <p class="text-stone-700">Hepsini nazikçe karıştırıyoruz. 15–20 dakika daha pişince Çaynki sofraya hazır. Afiyet olsun!</p>
+                </div>
+            </div>
 
         </div>
+    </section>
 
+    <!-- Surprise Button and Image Modal -->
+    <section class="px-4 py-12 text-center">
+        <button id="surprise-button" type="button" class="rounded-full bg-amber-700 px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:bg-amber-800 focus:outline-none focus:ring-4 focus:ring-amber-300">
+            Kim çok çaynki seviyor?
+        </button>
+    </section>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-
-            <!-- 1 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600&q=85"
-                     alt="Kuşbaşı et" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Kuşbaşı Et</h3>
-                    <p class="text-lg text-red font-bold mt-3">500 gram</p>
-                </div>
-            </div>
-
-            <!-- 2 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600&q=85"
-                     alt="Domates" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Domates</h3>
-                    <p class="text-lg text-red font-bold mt-3">3 adet</p>
-                </div>
-            </div>
-
-            <!-- 3 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=600&q=85"
-                     alt="Yeşil biber" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Yeşil Biber</h3>
-                    <p class="text-lg text-red font-bold mt-3">3 adet</p>
-                </div>
-            </div>
-
-            <!-- 4 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=85"
-                     alt="Soğan" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Soğan</h3>
-                    <p class="text-lg text-red font-bold mt-3">2 adet</p>
-                </div>
-            </div>
-
-            <!-- 5 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1615477550927-6ec8445e8d3c?w=600&q=85"
-                     alt="Sarımsak" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Sarımsak</h3>
-                    <p class="text-lg text-red font-bold mt-3">3 diş</p>
-                </div>
-            </div>
-
-            <!-- 6 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600&q=85"
-                     alt="Zeytinyağı" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Sıvı Yağ</h3>
-                    <p class="text-lg text-red font-bold mt-3">3 yemek kaşığı</p>
-                </div>
-            </div>
-
-            <!-- 7 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=85"
-                     alt="Baharatlar" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Baharatlar</h3>
-                    <p class="text-lg text-red font-bold mt-3">Tuz, karabiber, pul biber</p>
-                </div>
-            </div>
-
-            <!-- 8 -->
-            <div class="ingredient bg-white rounded-2xl overflow-hidden shadow-sm">
-                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=85"
-                     alt="Maydanoz" class="w-full h-44 md:h-56 object-cover">
-                <div class="p-5 md:p-7">
-                    <h3 class="text-xl md:text-2xl font-extrabold">Maydanoz</h3>
-                    <p class="text-lg text-red font-bold mt-3">Yarım demet</p>
-                </div>
-            </div>
-
+    <div id="surprise-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="surprise-title" aria-hidden="true">
+        <div class="relative max-h-full max-w-5xl">
+            <h2 id="surprise-title" class="sr-only">Çaynki seven sürpriz misafir</h2>
+            <button id="close-surprise" type="button" class="absolute -right-3 -top-3 z-10 rounded-full bg-white px-3 py-1 text-2xl font-bold text-stone-900 shadow-lg hover:bg-stone-200 focus:outline-none focus:ring-4 focus:ring-amber-300" aria-label="Kapat">
+                &times;
+            </button>
+            <img src="surprise.jpeg" alt="Çaynki yiyen sürpriz misafir" class="max-h-[85vh] w-auto rounded-xl object-contain shadow-2xl">
         </div>
-
-    </div>
-</section>
-
-
-<!-- PREPARATION -->
-<section id="hazirlanis" class="py-28 px-6 lg:px-12">
-
-    <div class="max-w-7xl mx-auto">
-
-        <div class="mb-16">
-
-            <span class="text-red text-lg font-extrabold tracking-widest">
-                03 — YEMEĞİN YAPILIŞI
-            </span>
-
-            <h2 class="font-serif text-5xl md:text-7xl font-bold mt-5 mb-6">
-                Nasıl Hazırlanır?
-            </h2>
-
-            <p class="text-xl md:text-2xl text-gray-600">
-                Şimdi Çoban Kebabı'nın hazırlanışını öğrenelim.
-            </p>
-
-        </div>
-
-
-        <div class="grid md:grid-cols-2 gap-16 items-center">
-
-            <div class="space-y-10">
-
-                <div class="flex gap-6 items-start">
-                    <span class="text-4xl md:text-5xl font-black text-red">01</span>
-                    <div>
-                        <h3 class="text-2xl md:text-3xl font-extrabold mb-3">
-                            Etleri Doğrayın
-                        </h3>
-                        <p class="text-xl text-gray-600 leading-relaxed">
-                            Önce etleri küçük parçalar halinde doğrayın.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex gap-6 items-start">
-                    <span class="text-4xl md:text-5xl font-black text-red">02</span>
-                    <div>
-                        <h3 class="text-2xl md:text-3xl font-extrabold mb-3">
-                            Sebzeleri Hazırlayın
-                        </h3>
-                        <p class="text-xl text-gray-600 leading-relaxed">
-                            Domatesleri, biberleri ve soğanları doğrayın.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex gap-6 items-start">
-                    <span class="text-4xl md:text-5xl font-black text-red">03</span>
-                    <div>
-                        <h3 class="text-2xl md:text-3xl font-extrabold mb-3">
-                            Etleri Pişirin
-                        </h3>
-                        <p class="text-xl text-gray-600 leading-relaxed">
-                            Tencereye yağı koyun ve etleri kavurun.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex gap-6 items-start">
-                    <span class="text-4xl md:text-5xl font-black text-red">04</span>
-                    <div>
-                        <h3 class="text-2xl md:text-3xl font-extrabold mb-3">
-                            Sebzeleri Ekleyin
-                        </h3>
-                        <p class="text-xl text-gray-600 leading-relaxed">
-                            Sebzeleri ve baharatları ekleyin.
-                            Birlikte pişirin.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex gap-6 items-start">
-                    <span class="text-4xl md:text-5xl font-black text-red">05</span>
-                    <div>
-                        <h3 class="text-2xl md:text-3xl font-extrabold mb-3">
-                            Servis Edin
-                        </h3>
-                        <p class="text-xl text-gray-600 leading-relaxed">
-                            Yemek piştikten sonra maydanoz ekleyin.
-                            Sıcak servis edin. Afiyet olsun!
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-            <img
-                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=90"
-                alt="Hazırlanmış et yemeği"
-                class="rounded-3xl w-full h-[550px] object-cover shadow-xl"
-            >
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- CULTURE -->
-<section id="kultur" class="py-28 bg-dark text-white px-6 lg:px-12">
-
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-
-        <div>
-
-            <span class="text-gold text-lg font-extrabold tracking-widest">
-                04 — AFGAN KÜLTÜRÜ
-            </span>
-
-            <h2 class="font-serif text-5xl md:text-6xl font-bold mt-6 mb-9">
-                Yemek ve
-                <span class="text-gold">Misafirperverlik</span>
-            </h2>
-
-            <p class="text-xl md:text-2xl text-white/80 leading-relaxed mb-7">
-                Afganistan'da yemek, sadece karın doyurmak
-                değildir. Aynı zamanda aileyi ve insanları
-                bir araya getirir.
-            </p>
-
-            <p class="text-xl md:text-2xl text-white/80 leading-relaxed mb-7">
-                Misafirlere yemek ikram etmek ve sofrayı
-                paylaşmak kültürümüzde önemli bir yere sahiptir.
-            </p>
-
-            <p class="text-xl md:text-2xl text-white/80 leading-relaxed">
-                Bu nedenle geleneksel yemeklerimiz kültürümüzün
-                önemli bir parçasıdır.
-            </p>
-
-        </div>
-
-        <img
-            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
-            alt="Birlikte yemek yiyen insanlar"
-            class="rounded-3xl w-full h-[450px] object-cover"
-        >
-
-    </div>
-</section>
-
-
-<!-- ENDING -->
-<section class="py-28 px-6 text-center">
-
-    <div class="max-w-4xl mx-auto">
-
-        <div class="flex justify-center gap-2 mb-8">
-            <div class="w-12 h-3 bg-black rounded"></div>
-            <div class="w-12 h-3 bg-red rounded"></div>
-            <div class="w-12 h-3 bg-green rounded"></div>
-        </div>
-
-        <h2 class="font-serif text-5xl md:text-7xl font-bold leading-tight">
-            Teşekkür
-            <span class="text-red">Ederim!</span>
-        </h2>
-
-        <p class="text-2xl md:text-3xl text-gray-600 mt-8 leading-relaxed">
-            Afgan mutfağını tanıdığınız için teşekkür ederim.
-            Umarım Çoban Kebabı'nı beğenmişsinizdir.
-        </p>
-
-        <p class="text-2xl font-bold mt-10">
-            Afiyet olsun! ❤️
-        </p>
-
     </div>
 
-</section>
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 py-8 mt-12 text-center">
+        <p class="mb-2">Afiyet olsun! (Afghan Cuisine)</p>
+        <p class="text-sm text-stone-500">Hazırlayan: Bahram Rasooli- TÖMER Türkçe A2 Projesi</p>
+    </footer>
 
+    <script>
+        const surpriseButton = document.getElementById('surprise-button');
+        const surpriseModal = document.getElementById('surprise-modal');
+        const closeSurprise = document.getElementById('close-surprise');
 
-<!-- FOOTER -->
-<footer class="bg-dark text-white py-10 px-6">
+        function openSurprise() {
+            surpriseModal.classList.remove('hidden');
+            surpriseModal.classList.add('flex');
+            surpriseModal.setAttribute('aria-hidden', 'false');
+            closeSurprise.focus();
+        }
 
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-5">
+        function hideSurprise() {
+            surpriseModal.classList.add('hidden');
+            surpriseModal.classList.remove('flex');
+            surpriseModal.setAttribute('aria-hidden', 'true');
+            surpriseButton.focus();
+        }
 
-        <h3 class="font-serif text-3xl font-bold">
-            AFGAN<span class="text-red">.</span>
-        </h3>
-
-        <p class="text-white/70 text-lg text-center">
-            Afganistan'ın geleneksel mutfağından bir lezzet.
-        </p>
-
-        <p class="text-white/50 text-base">
-            Hazırlayan: Bahram Rasooli
-        </p>
-
-    </div>
-
-</footer>
-
-
-<!-- JAVASCRIPT -->
-<script>
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    menuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-    });
-
-    mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
+        surpriseButton.addEventListener('click', openSurprise);
+        closeSurprise.addEventListener('click', hideSurprise);
+        surpriseModal.addEventListener('click', (event) => {
+            if (event.target === surpriseModal) {
+                hideSurprise();
+            }
         });
-    });
-</script>
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !surpriseModal.classList.contains('hidden')) {
+                hideSurprise();
+            }
+        });
+    </script>
 
 </body>
 </html>
