@@ -15,6 +15,7 @@
             color: #422d20;
         }
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        #history-section, #recipe-section { scroll-margin-top: 5rem; }
         #recipe-grid > div {
             background: #fffaf0;
             border: 1px solid #e7d4b5;
@@ -32,15 +33,86 @@
             font-size: 1.25rem;
             line-height: 1.7;
         }
+        html { scroll-behavior: smooth; }
+        #site-nav {
+            opacity: 0;
+            transform: translateY(-100%);
+            visibility: hidden;
+            transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
+        }
+        #site-nav.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 650ms ease, transform 650ms ease;
+        }
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .image-reveal {
+            opacity: 0;
+            transform: translateY(22px) scale(0.96);
+        }
+        .image-reveal.is-visible {
+            animation: image-pop-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes image-pop-in {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        #back-to-top {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
+            visibility: hidden;
+        }
+        #back-to-top.is-visible {
+            animation: warm-glow 1.8s ease-in-out infinite;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+            visibility: visible;
+        }
+        @keyframes warm-glow {
+            0%, 100% { box-shadow: 0 0 10px rgb(245 158 11 / 35%); }
+            50% { box-shadow: 0 0 24px rgb(245 158 11 / 75%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            #site-nav, .scroll-reveal, .image-reveal, #back-to-top { transition: none; }
+            .image-reveal { opacity: 1; transform: none; }
+            .image-reveal.is-visible { animation: none; }
+            #back-to-top.is-visible { animation: none; }
+        }
         @media (max-width: 640px) {
             #recipe-grid > div > img { height: 15rem; }
             #recipe-grid > div > div { padding: 1.5rem; }
         }
     </style>
 </head>
-<body class="bg-stone-50 text-stone-800">
+<body id="top" class="bg-stone-50 text-stone-800">
 
-    <!-- Navbar -->
+    <nav id="site-nav" aria-hidden="true" class="fixed inset-x-0 top-0 z-40 border-b border-amber-900/10 bg-amber-50/95 shadow-md backdrop-blur">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+            <a href="#top" class="font-serif text-xl font-bold text-amber-950">Çaynki</a>
+            <div class="flex gap-5 text-base font-semibold text-amber-950 sm:gap-8 sm:text-lg">
+                <a href="#history-section" class="transition-colors hover:text-amber-700">Hikâyesi</a>
+                <a href="#recipe-section" class="transition-colors hover:text-amber-700">Tarifi</a>
+            </div>
+        </div>
+    </nav>
 
 
     <!-- Hero Section -->
@@ -56,7 +128,7 @@
     </header>
 
     <!-- Tarihçe (History) Section -->
-    <section class="max-w-6xl mx-auto px-4 py-10">
+    <section id="history-section" class="max-w-6xl mx-auto px-4 py-10">
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-stone-100">
             <div class="md:w-1/2">
                 <!-- Buraya toplu pişirilen resmi koyabilirsiniz (son iki fotoğraf) -->
@@ -78,7 +150,7 @@
     </section>
 
     <!-- Yapılışı (Recipe) Section -->
-    <section class="max-w-6xl mx-auto px-4 py-16">
+    <section id="recipe-section" class="max-w-6xl mx-auto px-4 py-16">
         <div class="text-center mb-12">
             <h3 class="text-4xl font-bold text-amber-950 mb-4">Çaynki Mutfağına Buyurun!</h3>
             <p class="text-xl text-stone-700">Her malzemeyi sırayla ekleyin; küçük çaydanlıkta lezzetlerin nasıl buluştuğunu izleyin.</p>
@@ -198,7 +270,7 @@
     </section>
 
     <!-- Surprise Button and Image Modal -->
-    <section class="px-4 py-12 text-center">
+    <section id="surprise-section" class="px-4 py-12 text-center">
         <button id="surprise-button" type="button" class="rounded-full bg-amber-700 px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:bg-amber-800 focus:outline-none focus:ring-4 focus:ring-amber-300">
             Kim çok çaynki seviyor?
         </button>
@@ -214,6 +286,12 @@
         </div>
     </div>
 
+    <button id="back-to-top" type="button" aria-label="Sayfanın başına dön" aria-hidden="true" tabindex="-1" class="fixed bottom-6 left-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-amber-800 text-white shadow-xl hover:bg-amber-700 focus:outline-none focus:ring-4 focus:ring-amber-300">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="h-7 w-7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-7 7 7-7 7 7" />
+        </svg>
+    </button>
+
     <!-- Footer -->
     <footer class="bg-stone-900 text-stone-300 py-8 mt-12 text-center">
         <p class="mb-2">Afiyet olsun! (Afghan Cuisine)</p>
@@ -224,6 +302,8 @@
         const surpriseButton = document.getElementById('surprise-button');
         const surpriseModal = document.getElementById('surprise-modal');
         const closeSurprise = document.getElementById('close-surprise');
+        const siteNav = document.getElementById('site-nav');
+        const backToTop = document.getElementById('back-to-top');
 
         function openSurprise() {
             surpriseModal.classList.remove('hidden');
@@ -250,6 +330,75 @@
             if (event.key === 'Escape' && !surpriseModal.classList.contains('hidden')) {
                 hideSurprise();
             }
+        });
+
+        function updateScrollControls() {
+            const isScrolled = window.scrollY > 240;
+            const showBackToTop = window.scrollY > 400;
+
+            siteNav.classList.toggle('is-visible', isScrolled);
+            siteNav.setAttribute('aria-hidden', String(!isScrolled));
+            backToTop.classList.toggle('is-visible', showBackToTop);
+            backToTop.setAttribute('aria-hidden', String(!showBackToTop));
+            backToTop.tabIndex = showBackToTop ? 0 : -1;
+        }
+
+        window.addEventListener('scroll', updateScrollControls, { passive: true });
+        updateScrollControls();
+
+        const revealTargets = document.querySelectorAll(
+            '#history-section > div, #recipe-section > .text-center, #recipe-grid > div, #surprise-section, footer'
+        );
+
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealTargets.forEach((target) => {
+                target.classList.add('scroll-reveal');
+                revealObserver.observe(target);
+            });
+        } else {
+            revealTargets.forEach((target) => target.classList.add('is-visible'));
+        }
+
+        const imageRevealTargets = document.querySelectorAll('#history-section img, #recipe-grid img');
+        imageRevealTargets.forEach((image) => image.classList.add('image-reveal'));
+
+        if ('IntersectionObserver' in window) {
+            const imageRevealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    const image = entry.target;
+                    observer.unobserve(image);
+
+                    const showImage = () => image.classList.add('is-visible');
+                    if (image.complete) {
+                        requestAnimationFrame(showImage);
+                    } else {
+                        image.addEventListener('load', showImage, { once: true });
+                        image.addEventListener('error', showImage, { once: true });
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            imageRevealTargets.forEach((image) => imageRevealObserver.observe(image));
+        } else {
+            imageRevealTargets.forEach((image) => image.classList.add('is-visible'));
+        }
+
+        backToTop.addEventListener('click', () => {
+            const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior });
         });
     </script>
 
